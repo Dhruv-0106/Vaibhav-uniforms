@@ -19,6 +19,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Prepare owner-uploaded product photos
+        run: |
+          cat assets/upload-b64/girls-01.txt assets/upload-b64/girls-02.txt > /tmp/girls-photo.b64
+          base64 --decode /tmp/girls-photo.b64 > assets/vaibhav-girls-uniform.webp
+          base64 --decode assets/upload-b64/boys-01.txt > assets/vaibhav-boys-uniform.webp
+          base64 --decode assets/upload-b64/wear-01.txt > assets/vaibhav-boys-wear.webp
+          file assets/vaibhav-girls-uniform.webp assets/vaibhav-boys-uniform.webp assets/vaibhav-boys-wear.webp
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
