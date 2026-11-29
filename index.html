@@ -17,11 +17,11 @@
 <script>
 const categories=[['all','All collections'],['uniform-boys','Uniform · Boys'],['uniform-girls','Uniform · Girls'],['kids-boys','Kidswear · Boys'],['kids-girls','Kidswear · Girls'],['fabric','Fabric & Hosiery']];
 const starter=[
-{id:'s1',name:'Classic School Uniform — Boys',category:'uniform-boys',tag:'School days, sorted',price:'Ask in store',desc:'Smart, comfortable everyday uniform essentials.',images:['https://images.unsplash.com/photo-1763705859924-d613dacd6ab7?auto=format&fit=crop&w=1200&q=85']},
-{id:'s2',name:'School Uniform — Girls',category:'uniform-girls',tag:'Neat & comfy',price:'Ask in store',desc:'School-ready pieces made for comfort and confidence.',images:['https://images.unsplash.com/photo-1763705859924-d613dacd6ab7?auto=format&fit=crop&w=1200&q=85']},
-{id:'s3',name:'Boys Wear',category:'kids-boys',tag:'Playful picks',price:'Ask in store',desc:'Easy outfits for play days and little adventures.',images:['https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=1000&q=85']},
-{id:'s4',name:'Everyday Kidswear — Girls',category:'kids-girls',tag:'Tiny trendsetters',price:'Ask in store',desc:'Cute, colourful looks for everyday moments.',images:['https://images.unsplash.com/photo-1519238263530-99d4c7c5f4a3?auto=format&fit=crop&w=1000&q=85']},
-{id:'s5',name:'Uniform Fabrics & Essentials',category:'fabric',tag:'Choose your fabric',price:'Ask in store',desc:'Explore uniform fabric and hosiery essentials in-store.',images:['https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85']}
+{id:'s1',name:'School Uniform — Boys',category:'uniform-boys',tag:'School essentials',price:'Ask in store',desc:'Comfortable uniform pieces for school days.',images:['https://images.unsplash.com/photo-1763705859924-d613dacd6ab7?auto=format&fit=crop&w=1200&q=85']},
+{id:'s2',name:'School Uniform — Girls',category:'uniform-girls',tag:'Neat & comfy',price:'Ask in store',desc:'Uniform options for everyday classroom comfort.',images:['https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=85']},
+{id:'s3',name:'Boys Wear',category:'kids-boys',tag:'Playful picks',price:'Ask in store',desc:'Casual clothing for play, outings and everyday.',images:['https://images.unsplash.com/photo-1519238263530-99d4c7c5f4a3?auto=format&fit=crop&w=1000&q=85']},
+{id:'s4',name:'Girls Wear',category:'kids-girls',tag:'Happy outfits',price:'Ask in store',desc:'Colourful everyday and occasion wear.',images:['https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1000&q=85']},
+{id:'s5',name:'Uniform Fabrics & Hosiery',category:'fabric',tag:'Fabric collection',price:'Ask in store',desc:'Explore fabric colours, texture and hosiery essentials.',images:['https://images.unsplash.com/photo-1771098206663-9967a01cabd6?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1771098403201-58cdbbd1f03f?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1748762931056-a07774f8dc79?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1763705859924-d613dacd6ab7?auto=format&fit=crop&w=1000&q=85']}
 ];
 let items;try{items=JSON.parse(localStorage.getItem('vaibhavProducts'))||starter}catch(e){items=starter}
 let active='all',editingId=null,formImages=[],galleryImages=[],galleryIndex=0;
