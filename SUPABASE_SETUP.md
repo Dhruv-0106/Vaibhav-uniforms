@@ -56,7 +56,7 @@ Do not treat the dashboard as fully live until the Supabase project is connected
 
 ## Notes
 
-- Only the two allowlisted owner emails are accepted by the browser UI.
-- Database and Storage Row Level Security independently enforce the same owner allowlist, so bypassing the UI does not grant write access.
+- Only the three allowlisted owner emails are accepted by the browser UI.
+- Database and Storage Row Level Security independently enforce the same three-owner allowlist, so bypassing the UI does not grant write access.
 - Public visitors can read the published catalogue and its images.
 - Browser-only localStorage catalogue editing has been removed.
