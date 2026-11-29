@@ -8,10 +8,12 @@ This is a self-contained static website. In GitHub, open **Settings → Pages** 
 The published address is:
 https://dhruv-0106.github.io/Vaibhav-uniforms/
 
-## Product editor
-Open **Owner tools** on the storefront to add items, change names and descriptions, choose a collection, or upload up to five photos per item. Images are resized before saving.
+## Owner dashboard security
+The public storefront remains viewable, but Owner tools now fail closed until Supabase is configured. The editor no longer saves catalogue changes in browser local storage.
 
-**Important limitation:** this version stores edits in the current browser's local storage only. They are not synchronized to other browsers or visitors and may be cleared with browser data. The owner email addresses shown in the panel are informational only; there is no secure login yet. For shared administration by dhruvmutha0106@gmail.com and nitinmutha123@gmail.com, connect a backend such as Supabase Auth, Database and Storage and enforce access using server-side policies. Do not put passwords or service-role keys in this repository.
+To enable secure shared management for **dhruvmutha0106@gmail.com** and **nitinmutha123@gmail.com**, follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md) and run [supabase/schema.sql](supabase/schema.sql). Supabase Row Level Security restricts product writes and image uploads to those two approved emails. Add the project's URL and publishable/anon key to the two clearly marked placeholders in index.html only after running the SQL and creating the two owner accounts.
+
+Never commit a Supabase secret/service-role key, database password, or owner password. Do not treat owner management as fully live until the backend is connected and the cross-device and unauthorized-user tests in SUPABASE_SETUP.md pass.
 
 ## Store details
 - Address: Patel Chowk, Barshi - 413401
