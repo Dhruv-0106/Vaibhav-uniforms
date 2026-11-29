@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhruv-0106.github.io/Vaibhav-uniforms/sitemap.xml
