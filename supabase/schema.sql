@@ -28,18 +28,18 @@ on public.products for select to anon, authenticated using (true);
 drop policy if exists "Approved shop owners can add products" on public.products;
 create policy "Approved shop owners can add products"
 on public.products for insert to authenticated
-with check (lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com'));
+with check (lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com', 'vidhimutha123@gmail.com'));
 
 drop policy if exists "Approved shop owners can edit products" on public.products;
 create policy "Approved shop owners can edit products"
 on public.products for update to authenticated
-using (lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com'))
-with check (lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com'));
+using (lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com', 'vidhimutha123@gmail.com'))
+with check (lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com', 'vidhimutha123@gmail.com'));
 
 drop policy if exists "Approved shop owners can remove products" on public.products;
 create policy "Approved shop owners can remove products"
 on public.products for delete to authenticated
-using (lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com'));
+using (lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com', 'vidhimutha123@gmail.com'));
 
 -- Public image viewing; owner-only image writing.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -53,18 +53,18 @@ on storage.objects for select to anon, authenticated using (bucket_id = 'catalog
 drop policy if exists "Approved owners can upload catalogue photos" on storage.objects;
 create policy "Approved owners can upload catalogue photos"
 on storage.objects for insert to authenticated
-with check (bucket_id = 'catalog-photos' and lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com'));
+with check (bucket_id = 'catalog-photos' and lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com', 'vidhimutha123@gmail.com'));
 
 drop policy if exists "Approved owners can update catalogue photos" on storage.objects;
 create policy "Approved owners can update catalogue photos"
 on storage.objects for update to authenticated
-using (bucket_id = 'catalog-photos' and lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com'))
-with check (bucket_id = 'catalog-photos' and lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com'));
+using (bucket_id = 'catalog-photos' and lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com', 'vidhimutha123@gmail.com'))
+with check (bucket_id = 'catalog-photos' and lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com', 'vidhimutha123@gmail.com'));
 
 drop policy if exists "Approved owners can delete catalogue photos" on storage.objects;
 create policy "Approved owners can delete catalogue photos"
 on storage.objects for delete to authenticated
-using (bucket_id = 'catalog-photos' and lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com'));
+using (bucket_id = 'catalog-photos' and lower(coalesce((select auth.jwt()) ->> 'email', '')) in ('dhruvmutha0106@gmail.com', 'nitinmutha123@gmail.com', 'vidhimutha123@gmail.com'));
 
 -- Seed the five products currently shown on the site.
 insert into public.products (id,name,category,tag,price,description,images,sort_order)
