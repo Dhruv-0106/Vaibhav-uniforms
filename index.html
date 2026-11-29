@@ -24,7 +24,7 @@ const starter=[
 {id:'s2',name:'School Uniform — Girls',category:'uniform-girls',tag:'Neat & comfy',price:'Ask in store',desc:'Uniform options for everyday classroom comfort.',images:['assets/catalog-20261129.webp#uniform-girls']},
 {id:'s3',name:'Boys Wear',category:'kids-boys',tag:'Playful picks',price:'Ask in store',desc:'Casual clothing for play, outings and everyday.',images:['assets/catalog-20261129.webp#kids-boys']},
 {id:'s4',name:'Girls Wear',category:'kids-girls',tag:'Happy outfits',price:'Ask in store',desc:'Colourful everyday and occasion wear.',images:['assets/catalog-20261129.webp#kids-girls']},
-{id:'s5',name:'Uniform Fabrics & Hosiery',category:'fabric',tag:'Fabric collection',price:'Ask in store',desc:'Explore fabric colours, texture and hosiery essentials.',images:['assets/catalog-20261129.webp#fabric','assets/catalog-20261129.webp#fabric','assets/catalog-20261129.webp#fabric','assets/catalog-20261129.webp#fabric']}
+{id:'s5',name:'Uniform Fabrics & Hosiery',category:'fabric',tag:'Fabric collection',price:'Ask in store',desc:'Explore fabric colours, texture and hosiery essentials.',images:['assets/catalog-20261129.webp#fabric']}
 ];
 let items;try{const saved=JSON.parse(localStorage.getItem('vaibhavProducts'));items=Array.isArray(saved)?[...starter,...saved.filter(p=>!/^s[1-5]$/.test(p.id))]:starter;localStorage.setItem('vaibhavProducts',JSON.stringify(items))}catch(e){items=starter}
 let active='all',editingId=null,formImages=[],galleryImages=[],galleryIndex=0;
