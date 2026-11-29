@@ -113,7 +113,7 @@ function updateOwnerPanel(){
   }
 }
 function normalizeProduct(row){
-  return {id:String(row.id),name:row.name,category:row.category,tag:row.tag||'',price:row.price||'Ask in store',desc:row.description||'',images:Array.isArray(row.images)?row.images:[]};
+  return {id:String(row.id),name:row.name,category:row.category,tag:row.tag||'',price:row.price||'Ask in store',desc:row.description||'',images:Array.isArray(row.images)?row.images:[],sort_order:Number(row.sort_order??100)};
 }
 async function loadCatalog(){
   if(!db){items=starter.map(p=>({...p,images:[...(p.images||[])]}));render();return}
