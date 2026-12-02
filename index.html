@@ -57,11 +57,12 @@
 <div id="ownerDashboard" hidden>
   <div class="warning"><b>Signed in as <span id="ownerSignedInEmail"></span></b><br>Changes saved here will sync to the public catalogue.</div>
   <button class="primary full" type="button" onclick="newItem()">＋ Add product or fabric</button>
+  <div class="owners"><b>Manage school names</b><p style="color:var(--muted)">Add a school once, then select it when adding or editing uniforms.</p><form id="schoolManagerForm" class="owner-form"><label for="schoolManagerInput">New school name</label><input id="schoolManagerInput" maxlength="100" required placeholder="e.g. New English School"><button class="primary full" type="submit">＋ Add school</button><p id="schoolManagerMessage" class="owner-message" role="status"></p></form><div id="schoolManagerList"></div></div>
   <button class="secondary full" type="button" onclick="ownerSignOut()">Sign out</button><div class="owners"><b>Account security</b><form id="changePasswordForm" class="owner-form"><label for="newOwnerPassword">New password</label><div class="password-wrap"><input id="newOwnerPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"><button class="password-toggle" type="button" onclick="togglePasswordVisibility('newOwnerPassword',this)" aria-label="Show password">Show</button></div><label for="confirmOwnerPassword">Confirm new password</label><div class="password-wrap"><input id="confirmOwnerPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Re-enter new password"><button class="password-toggle" type="button" onclick="togglePasswordVisibility('confirmOwnerPassword',this)" aria-label="Show password">Show</button></div><button class="primary full" type="submit">Update my password</button><p id="passwordMessage" class="owner-message" role="status"></p></form></div>
   <p id="ownerDashboardMessage" class="owner-message" role="status"></p>
 </div>
 </aside>
-<div class="modal-bg" id="editor"><form class="modal" id="productForm"><div class="modal-head"><div><span class="eyebrow">PRODUCT DETAILS</span><h2 id="formTitle">Add a product</h2></div><button type="button" class="close" onclick="closeEditor()">×</button></div><label>Product / fabric name<input id="pname" required maxlength="90" placeholder="e.g. Navy school trousers"></label><label>Collection<select id="pcat"><option value="uniform-boys">Uniform · Boys</option><option value="uniform-girls">Uniform · Girls</option><option value="kids-boys">Kidswear · Boys</option><option value="kids-girls">Kidswear · Girls</option><option value="fabric">Fabric & Hosiery</option></select></label><div class="two"><label>Tag<input id="ptag" maxlength="45" placeholder="New arrival"></label><label>Price label<input id="pprice" maxlength="45" value="Ask in store"></label></div><label>School name (for school uniforms)<input id="pschool" maxlength="100" placeholder="e.g. New English School"></label><label>Description<textarea id="pdesc" rows="3" maxlength="220" placeholder="Describe the item briefly"></textarea></label><label>Upload photos (up to 5)<input id="pfiles" type="file" accept="image/*" multiple></label><div id="thumbs" class="thumbs"></div><small id="photoHelp">Choose up to five images. They are resized and saved in this browser.</small><div class="modal-actions"><button type="button" class="secondary" onclick="closeEditor()">Cancel</button><button type="submit" class="primary">Save item</button></div></form></div>
+<div class="modal-bg" id="editor"><form class="modal" id="productForm"><div class="modal-head"><div><span class="eyebrow">PRODUCT DETAILS</span><h2 id="formTitle">Add a product</h2></div><button type="button" class="close" onclick="closeEditor()">×</button></div><label>Product / fabric name<input id="pname" required maxlength="90" placeholder="e.g. Navy school trousers"></label><label>Collection<select id="pcat"><option value="uniform-boys">Uniform · Boys</option><option value="uniform-girls">Uniform · Girls</option><option value="kids-boys">Kidswear · Boys</option><option value="kids-girls">Kidswear · Girls</option><option value="fabric">Fabric & Hosiery</option></select></label><div class="two"><label>Tag<input id="ptag" maxlength="45" placeholder="New arrival"></label><label>Price label<input id="pprice" maxlength="45" value="Ask in store"></label></div><label>School name (for school uniforms)<select id="pschool"><option value="">No school / not applicable</option></select></label><label>Description<textarea id="pdesc" rows="3" maxlength="220" placeholder="Describe the item briefly"></textarea></label><label>Upload photos (up to 5)<input id="pfiles" type="file" accept="image/*" multiple></label><div id="thumbs" class="thumbs"></div><small id="photoHelp">Choose up to five images. They are resized and saved in this browser.</small><div class="modal-actions"><button type="button" class="secondary" onclick="closeEditor()">Cancel</button><button type="submit" class="primary">Save item</button></div></form></div>
 <div class="gallery" id="gallery" onclick="closeGallery()"><div onclick="event.stopPropagation()"><div id="galleryImg" class="gallery-photo" role="img" aria-label="Product photo"></div><div class="gallery-controls"><button onclick="stepGallery(-1)">‹ Previous</button><span id="galleryCount"></span><button onclick="stepGallery(1)">Next ›</button><button onclick="closeGallery()">Close</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -90,7 +91,7 @@ const db = (supabaseConfigured && window.supabase?.createClient)
 
 let items = starter.map(p => ({...p, images:[...(p.images||[])]}));
 let active='all',editingId=null,formImages=[],galleryImages=[],galleryIndex=0;
-let currentOwner=null, catalogChannel=null, selectedSchool='', language=localStorage.getItem('vaibhav-language')||'en';
+let currentOwner=null, catalogChannel=null, selectedSchool='', schoolNames=[], language=localStorage.getItem('vaibhav-language')||'en';
 
 function togglePasswordVisibility(id,button){const input=document.getElementById(id);if(!input)return;const showing=input.type==='password';input.type=showing?'text':'password';button.textContent=showing?'Hide':'Show';button.setAttribute('aria-label',showing?'Hide password':'Show password')}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -115,6 +116,34 @@ function updateOwnerPanel(){
 }
 function normalizeProduct(row){
   return {id:String(row.id),name:row.name,category:row.category,school_name:row.school_name||'',tag:row.tag||'',price:row.price||'Ask in store',desc:row.description||'',images:Array.isArray(row.images)?row.images:[],sort_order:Number(row.sort_order??100)};
+}
+async function loadSchools(){
+  if(!db){schoolNames=[];renderSchoolControls();return}
+  const {data,error}=await db.from('schools').select('name').order('name',{ascending:true});
+  if(error){console.error('School list load failed:',error);schoolNames=[...new Set(items.map(p=>p.school_name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));}
+  else{schoolNames=(data||[]).map(x=>x.name);const legacy=[...new Set(items.map(p=>p.school_name).filter(Boolean))];schoolNames=[...new Set([...schoolNames,...legacy])].sort((a,b)=>a.localeCompare(b));}
+  renderSchoolControls();
+}
+function renderSchoolControls(){
+  const select=document.getElementById('pschool');
+  if(select){const selected=select.value;select.innerHTML='<option value="">No school / not applicable</option>'+schoolNames.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');if(schoolNames.includes(selected))select.value=selected;}
+  const list=document.getElementById('schoolManagerList');
+  if(list)list.innerHTML=schoolNames.length?schoolNames.map(n=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px"><span>'+esc(n)+'</span><button type="button" class="secondary" style="padding:6px 10px" onclick="deleteSchool(\''+esc(n).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\')">Remove</button></div>').join(''):'<small style="color:var(--muted)">No schools added yet.</small>';
+}
+document.getElementById('schoolManagerForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!requireOwner())return;
+ const input=document.getElementById('schoolManagerInput'),msg=document.getElementById('schoolManagerMessage'),name=input.value.trim();
+ if(!name)return;if(schoolNames.some(n=>n.toLowerCase()===name.toLowerCase())){msg.textContent='That school is already in the list.';return}
+ msg.textContent='Adding school…';
+ const {error}=await db.from('schools').insert({name});
+ if(error){msg.textContent='Could not add school: '+error.message;return}
+ schoolNames.push(name);schoolNames.sort((a,b)=>a.localeCompare(b));input.value='';msg.textContent='School added.';renderSchoolControls();render();
+});
+async function deleteSchool(name){
+ if(!requireOwner()||!confirm('Remove '+name+' from the school list? Existing products keep their saved school name.'))return;
+ const {error}=await db.from('schools').delete().eq('name',name);
+ if(error){document.getElementById('schoolManagerMessage').textContent='Could not remove school: '+error.message;return}
+ schoolNames=schoolNames.filter(n=>n!==name);renderSchoolControls();render();
 }
 async function loadCatalog(){
   if(!db){items=starter.map(p=>({...p,images:[...(p.images||[])]}));render();return}
@@ -158,6 +187,7 @@ async function initOwnerAuth(){
   });
   beginRealtime();
   await loadCatalog();
+  await loadSchools();
 }
 document.getElementById('ownerLoginForm').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -176,6 +206,7 @@ document.getElementById('ownerLoginForm').addEventListener('submit',async e=>{
   document.getElementById('ownerPassword').value='';
   await applyAuthSession(data.session);
   await loadCatalog();
+  await loadSchools();
 });
 async function forgotOwnerPassword(){if(!db){setOwnerMessage('Secure owner access is unavailable.');return}const email=document.getElementById('ownerEmail').value.trim().toLowerCase();if(!OWNER_EMAILS.has(email)){setOwnerMessage('Enter your approved owner email first.');return}setOwnerMessage('Sending password reset email…');const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});setOwnerMessage(error?('Could not send reset email: '+error.message):'Password reset email sent. Check your inbox and spam folder.')}document.getElementById('changePasswordForm').addEventListener('submit',async e=>{e.preventDefault();if(!requireOwner())return;const p=document.getElementById('newOwnerPassword').value,q=document.getElementById('confirmOwnerPassword').value,msg=document.getElementById('passwordMessage');if(p.length<8){msg.textContent='Use at least 8 characters.';return}if(p!==q){msg.textContent='The passwords do not match.';return}msg.textContent='Updating password…';const {error}=await db.auth.updateUser({password:p});msg.textContent=error?('Could not update password: '+error.message):'Your password has been updated successfully.';if(!error)e.target.reset()});async function ownerSignOut(){
   if(db)await db.auth.signOut();
@@ -186,6 +217,7 @@ function visual(src,name){
 }
 function setSchoolFilter(v){selectedSchool=v;render()}function choose(cat){active=cat;if(!['all','uniform-boys','uniform-girls'].includes(cat))selectedSchool='';render();document.getElementById('collection').scrollIntoView({behavior:'smooth'})}
 function render(){
+ renderSchoolControls();
  document.getElementById('heading').textContent=(categories.find(c=>c[0]===active)||categories[0])[1];
  document.getElementById('filters').innerHTML=categories.map(c=>'<button class="'+(active===c[0]?'active':'')+'" onclick="choose(\''+c[0]+'\')">'+esc(c[1])+'</button>').join('');
  const uniformView=active==='all'||active==='uniform-boys'||active==='uniform-girls';const schoolWrap=document.getElementById('schoolFilterWrap');schoolWrap.hidden=!uniformView;const schools=[...new Set(items.filter(p=>['uniform-boys','uniform-girls'].includes(p.category)&&p.school_name).map(p=>p.school_name))].sort((a,b)=>a.localeCompare(b));const sf=document.getElementById('schoolFilter');if(sf){sf.innerHTML='<option value="">All schools</option>'+schools.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');sf.value=schools.includes(selectedSchool)?selectedSchool:'';selectedSchool=sf.value}let shown=items.filter(p=>(active==='all'||p.category===active)&&(!uniformView||!selectedSchool||p.school_name===selectedSchool));
@@ -217,7 +249,7 @@ function fillForm(p){
  document.getElementById('pcat').value=p.category||'uniform-boys';
  document.getElementById('ptag').value=p.tag||'';
  document.getElementById('pprice').value=p.price||'Ask in store';
- document.getElementById('pdesc').value=p.desc||'';document.getElementById('pschool').value=p.school_name||'';
+ document.getElementById('pdesc').value=p.desc||'';renderSchoolControls();document.getElementById('pschool').value=p.school_name||'';
  document.getElementById('pfiles').value='';
  drawThumbs();
 }
@@ -284,6 +316,7 @@ document.getElementById('productForm').addEventListener('submit',async e=>{
   if(result.error)throw result.error;
   closeEditor();
   await loadCatalog();
+  await loadSchools();
   document.getElementById('ownerDashboardMessage').textContent='Product saved and shared with all visitors.';
  }catch(err){
   console.error('Save product failed:',err);
