@@ -86,6 +86,7 @@
 .stock-bulk button{margin-top:7px}
 .stock-summary-count{font-variant-numeric:tabular-nums}
 
+.product-size-config{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fffdf8}.product-size-config strong{display:block;font-size:13px;margin:5px 0}.size-help{font-size:10px;color:var(--muted);margin:4px 0 8px}.size-chip-list{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 12px}.size-chip{display:inline-flex!important;align-items:center;gap:0!important;margin:0!important;cursor:pointer}.size-chip input{position:absolute;opacity:0;pointer-events:none}.size-chip span{border:1px solid var(--line);border-radius:18px;padding:6px 10px;font-size:11px;background:#fff;color:var(--ink)}.size-chip input:checked+span,.size-chip.selected span{background:var(--green);color:white;border-color:var(--green)}.size-custom-row{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center}.size-custom-row input{margin:0}.pants-length-heading{margin-top:18px!important;padding-top:12px;border-top:1px solid var(--line)}.stock-size-row{background:#fffdf8;border-radius:13px;padding:14px;margin:11px 0;min-height:125px}.stock-size-head{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:10px}.stock-size-controls{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px}.stock-size-controls button{width:40px;height:40px;border-radius:50%;padding:0}.stock-size-controls input{text-align:center;font-size:23px;font-weight:600;background:transparent;border:0;box-shadow:none}.stock-size-controls input::-webkit-inner-spin-button,.stock-size-controls input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.stock-size-controls:after{content:"Pieces";display:none}.stock-size-controls button:last-child{background:var(--green);color:white;border-color:var(--green)}
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark" aria-label="Vaibhav logo">✦</div><div><b>VAIBHAV</b><small>UNIFORM & HOSIERY CENTRE</small></div></div><nav class="nav"><button onclick="choose('uniform-boys')">BOYS UNIFORMS</button><button onclick="choose('uniform-girls')">GIRLS UNIFORMS</button><button onclick="choose('kids-boys')">BOYS KIDSWEAR</button><button onclick="choose('kids-girls')">GIRLS KIDSWEAR</button><button onclick="choose('fabric')">FABRICS</button></nav><button class="lang-switch" id="languageToggle" onclick="toggleLanguage()">मराठी</button><button class="owner" onclick="togglePanel()">Owner tools ↗</button></header>
 <main><section class="hero"><div><span class="eyebrow">✦ LITTLE STYLE. BIG SMILES.</span><h1>Everyday looks.<br><em>Extraordinary</em> little moments.</h1><p>School-ready uniforms, playful kidswear and fabric essentials — picked with comfort, care and a little bit of joy.</p><button class="primary" onclick="choose('all')">Explore collections ↗</button><div class="meta">♡ Made for growing up　·　Barshi, Maharashtra</div></div><div class="art"><div class="orb"></div><div class="hero-photo" role="img" aria-label="Children heading to school"></div><div class="note n1">School days<br><b>made easy</b></div><div class="note n2">✧ Soft. Happy. Everyday.</div></div></section>
@@ -113,10 +114,8 @@
   <section class="owners stock-manager" id="stockManagementSection">
     <span class="eyebrow">INVENTORY CONTROL</span>
     <h3 style="font:500 23px 'Playfair Display',serif;margin:7px 0">Stock Management</h3>
-    <p>Manage each school's uniform stock size by size. Only approved owners can see exact quantities.</p>
-    <label for="stockSchoolSelect">Select school</label>
-    <select id="stockSchoolSelect" onchange="changeStockSchool(this.value)"><option value="">Choose a school</option></select>
-    <label for="stockProductSelect">Select uniform / product</label>
+    <p>Manage stock for every uniform, kidswear item and fabric. Pants stock is tracked by waist and length/height combinations. Only approved owners can see exact quantities.</p>
+    <label for="stockProductSelect">Select product or fabric</label>
     <select id="stockProductSelect" onchange="changeStockProduct(this.value)" disabled><option value="">Choose a product</option></select>
     <div class="stock-global-summary">
       <h4>Store-wide stock summary</h4>
@@ -131,10 +130,10 @@
       <div class="stock-stat"><small>Total pieces</small><strong id="stockTotal">0</strong></div>
       <div class="stock-stat"><small>Low / out-of-stock sizes</small><strong id="stockLow">0</strong></div>
     </div>
-    <div id="stockRows"><p class="stock-message">Choose a school and uniform to manage its stock.</p></div>
+    <div id="stockRows"><p class="stock-message">Choose a product or fabric to manage its stock.</p></div>
     <div id="stockAddControls" hidden>
       <label>Add common size</label>
-      <div class="stock-presets"><button type="button" onclick="addStockSize('20')">20</button><button type="button" onclick="addStockSize('22')">22</button><button type="button" onclick="addStockSize('24')">24</button><button type="button" onclick="addStockSize('26')">26</button><button type="button" onclick="addStockSize('28')">28</button><button type="button" onclick="addStockSize('30')">30</button><button type="button" onclick="addStockSize('32')">32</button><button type="button" onclick="addStockSize('34')">34</button><button type="button" onclick="addStockSize('36')">36</button><button type="button" onclick="addStockSize('38')">38</button><button type="button" onclick="addStockSize('40')">40</button></div>
+      <div class="stock-presets"><button type="button" onclick="addStockSize('20')">20</button><button type="button" onclick="addStockSize('22')">22</button><button type="button" onclick="addStockSize('24')">24</button><button type="button" onclick="addStockSize('26')">26</button><button type="button" onclick="addStockSize('28')">28</button><button type="button" onclick="addStockSize('30')">30</button><button type="button" onclick="addStockSize('32')">32</button><button type="button" onclick="addStockSize('34')">34</button><button type="button" onclick="addStockSize('36')">36</button><button type="button" onclick="addStockSize('38')">38</button><button type="button" onclick="addStockSize('40')">40</button><button type="button" onclick="addStockSize('42')">42</button><button type="button" onclick="addStockSize('44')">44</button></div>
       <div class="stock-add-row">
         <label for="newStockSize">Custom size<input id="newStockSize" maxlength="30" placeholder="e.g. 3XL"></label>
         <button class="secondary" type="button" onclick="addCustomStockSize()">＋ Add size</button>
@@ -161,7 +160,7 @@
   <p id="ownerDashboardMessage" class="owner-message" role="status"></p>
 </div>
 </aside>
-<div class="modal-bg" id="editor"><form class="modal" id="productForm"><div class="modal-head"><div><span class="eyebrow">PRODUCT DETAILS</span><h2 id="formTitle">Add a product</h2></div><button type="button" class="close" onclick="closeEditor()">×</button></div><label>Product / fabric name<input id="pname" required maxlength="90" placeholder="e.g. Navy school trousers"></label><label>Collection<select id="pcat"><option value="uniform-boys">Uniform · Boys</option><option value="uniform-girls">Uniform · Girls</option><option value="kids-boys">Kidswear · Boys</option><option value="kids-girls">Kidswear · Girls</option><option value="fabric">Fabric & Hosiery</option></select></label><div class="two"><label>Tag<input id="ptag" maxlength="45" placeholder="New arrival"></label><label>Price label<input id="pprice" maxlength="45" value="Ask in store"></label></div><label>School name (for school uniforms)<select id="pschool"><option value="">No school / not applicable</option></select></label><label>Description<textarea id="pdesc" rows="3" maxlength="220" placeholder="Describe the item briefly"></textarea></label><label class="feature-toggle"><input id="pfeatured" type="checkbox"> Feature this product on the homepage</label><label>Upload photos (up to 5)<input id="pfiles" type="file" accept="image/*" multiple></label><div id="thumbs" class="thumbs"></div><small id="photoHelp">Choose up to five images. They are resized and saved in this browser.</small><div class="modal-actions"><button type="button" class="secondary" onclick="closeEditor()">Cancel</button><button type="submit" class="primary">Save item</button></div></form></div>
+<div class="modal-bg" id="editor"><form class="modal" id="productForm"><div class="modal-head"><div><span class="eyebrow">PRODUCT DETAILS</span><h2 id="formTitle">Add a product</h2></div><button type="button" class="close" onclick="closeEditor()">×</button></div><label>Product / fabric name<input id="pname" required maxlength="90" placeholder="e.g. Navy school trousers"></label><label>Collection<select id="pcat"><option value="uniform-boys">Uniform · Boys</option><option value="uniform-girls">Uniform · Girls</option><option value="kids-boys">Kidswear · Boys</option><option value="kids-girls">Kidswear · Girls</option><option value="fabric">Fabric & Hosiery</option></select></label><div class="two"><label>Tag<input id="ptag" maxlength="45" placeholder="New arrival"></label><label>Price label<input id="pprice" maxlength="45" value="Ask in store"></label></div><label>School name (for school uniforms)<select id="pschool"><option value="">No school / not applicable</option></select></label><div class="product-size-config"><label class="feature-toggle"><input id="pisPants" type="checkbox" onchange="togglePantsSizeFields()"> This item is pants / trousers (track waist and length separately)</label><div id="regularSizeFields"><strong>Available sizes</strong><p class="size-help">Choose sizes from 20 to 44, or add a custom size.</p><div id="productSizeChips" class="size-chip-list"></div><div class="size-custom-row"><input id="customProductSize" placeholder="Custom size e.g. 3XL"><button type="button" class="secondary" onclick="addProductCustomSize('regular')">＋ Add</button></div></div><div id="pantsSizeFields" hidden><strong>Waist Size</strong><p class="size-help">Choose waist sizes (20–44).</p><div id="waistSizeChips" class="size-chip-list"></div><div class="size-custom-row"><input id="customWaistSize" placeholder="Custom waist size"><button type="button" class="secondary" onclick="addProductCustomSize('waist')">＋ Add</button></div><strong class="pants-length-heading">Length / Height Size</strong><p class="size-help">Choose length or height sizes (20–44).</p><div id="lengthSizeChips" class="size-chip-list"></div><div class="size-custom-row"><input id="customLengthSize" placeholder="Custom length / height"><button type="button" class="secondary" onclick="addProductCustomSize('length')">＋ Add</button></div></div></div><label>Description<textarea id="pdesc" rows="3" maxlength="220" placeholder="Describe the item briefly"></textarea></label><label class="feature-toggle"><input id="pfeatured" type="checkbox"> Feature this product on the homepage</label><label>Upload photos (up to 5)<input id="pfiles" type="file" accept="image/*" multiple></label><div id="thumbs" class="thumbs"></div><small id="photoHelp">Choose up to five images. They are resized and saved in this browser.</small><div class="modal-actions"><button type="button" class="secondary" onclick="closeEditor()">Cancel</button><button type="submit" class="primary">Save item</button></div></form></div>
 <div class="gallery" id="gallery" onclick="closeGallery()"><div onclick="event.stopPropagation()"><div id="galleryImg" class="gallery-photo" role="img" aria-label="Product photo"></div><div class="gallery-controls"><button onclick="stepGallery(-1)">‹ Previous</button><span id="galleryCount"></span><button onclick="stepGallery(1)">Next ›</button><button onclick="closeGallery()">Close</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -215,7 +214,7 @@ function updateOwnerPanel(){
   }
 }
 function normalizeProduct(row){
-  return {id:String(row.id),name:row.name,category:row.category,school_name:row.school_name||'',tag:row.tag||'',price:row.price||'Ask in store',desc:row.description||'',images:Array.isArray(row.images)?row.images:[],sort_order:Number(row.sort_order??100),is_featured:Boolean(row.is_featured)};
+  return {id:String(row.id),name:row.name,category:row.category,school_name:row.school_name||'',tag:row.tag||'',price:row.price||'Ask in store',desc:row.description||'',images:Array.isArray(row.images)?row.images:[],sizes:Array.isArray(row.sizes)?row.sizes:[],is_pants:Boolean(row.is_pants),waist_sizes:Array.isArray(row.waist_sizes)?row.waist_sizes:[],length_sizes:Array.isArray(row.length_sizes)?row.length_sizes:[],sort_order:Number(row.sort_order??100),is_featured:Boolean(row.is_featured)};
 }
 async function loadSchools(){
   if(!db){schoolNames=[];renderSchoolControls();return}
@@ -246,16 +245,13 @@ async function deleteSchool(name){
  schoolNames=schoolNames.filter(n=>n!==name);renderSchoolControls();renderStockSelectors();render();
 }
 
-function stockProductsForSchool(){return items.filter(p=>['uniform-boys','uniform-girls'].includes(p.category)&&p.school_name===selectedStockSchool)}
+function stockProductLabel(p){const category=(categories.find(c=>c[0]===p.category)||[])[1]||p.category||'Product';return p.school_name?p.name+' · '+p.school_name:p.name+' · '+category}
 function renderStockSelectors(){
- const school=document.getElementById('stockSchoolSelect'),product=document.getElementById('stockProductSelect');if(!school||!product)return;
- const priorSchool=selectedStockSchool||school.value;
- school.innerHTML='<option value="">Choose a school</option>'+schoolNames.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
- selectedStockSchool=schoolNames.includes(priorSchool)?priorSchool:(schoolNames[0]||'');school.value=selectedStockSchool;
- const products=stockProductsForSchool(),priorProduct=selectedStockProduct||product.value;
- product.innerHTML='<option value="">Choose a uniform / product</option>'+products.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
- product.disabled=!products.length;selectedStockProduct=products.some(p=>String(p.id)===String(priorProduct))?String(priorProduct):(products[0]?String(products[0].id):'');product.value=selectedStockProduct;
- const rows=document.getElementById('stockRows');if(!products.length&&rows)rows.innerHTML='<p class="stock-message">No uniform products are linked to this school yet. Add or edit a uniform and assign this school first.</p>';
+ const product=document.getElementById('stockProductSelect');if(!product)return;
+ const products=[...items].sort((a,b)=>a.name.localeCompare(b.name)),prior=selectedStockProduct||product.value;
+ product.innerHTML='<option value="">Choose a product or fabric</option>'+products.map(p=>'<option value="'+esc(p.id)+'">'+esc(stockProductLabel(p))+'</option>').join('');
+ product.disabled=!products.length;selectedStockProduct=products.some(p=>String(p.id)===String(prior))?String(prior):(products[0]?String(products[0].id):'');product.value=selectedStockProduct;
+ const rows=document.getElementById('stockRows');if(!products.length&&rows)rows.innerHTML='<p class="stock-message">Add a product or fabric to your catalogue to start tracking stock.</p>';
 }
 
 async function loadStockSummary(){
@@ -317,15 +313,9 @@ function applyBulkStockEntries(){
  renderStockRows();
 }
 async function initStockManager(){
- if(!isOwner()||!db)return;renderStockSelectors();
- await loadStockSummary();
+ if(!isOwner()||!db)return;renderStockSelectors();await loadStockSummary();
  if(selectedStockProduct){await loadStockForProduct(selectedStockProduct);await loadStockHistory()}
- else{document.getElementById('stockStats').hidden=true;document.getElementById('stockAddControls').hidden=true;document.getElementById('stockRows').innerHTML='<p class="stock-message">Add a school uniform product and assign its school to start tracking stock.</p>';await loadStockHistory()}
-}
-async function changeStockSchool(name){
- if(stockIsDirty()&&!confirm('Discard unsaved stock changes and switch school?')){document.getElementById('stockSchoolSelect').value=selectedStockSchool;return}
- selectedStockSchool=name;selectedStockProduct='';renderStockSelectors();
- if(selectedStockProduct){await loadStockForProduct(selectedStockProduct);await loadStockHistory()}else{stockDraftRows=[];stockOriginalRows=[];stockRemovedSizes=[];renderStockRows();await loadStockHistory()}
+ else{document.getElementById('stockStats').hidden=true;document.getElementById('stockAddControls').hidden=true;document.getElementById('stockRows').innerHTML='<p class="stock-message">Add a product or fabric to start tracking stock.</p>';await loadStockHistory()}
 }
 async function changeStockProduct(id){
  if(stockIsDirty()&&!confirm('Discard unsaved stock changes and switch product?')){document.getElementById('stockProductSelect').value=selectedStockProduct;return}
@@ -341,8 +331,15 @@ async function loadStockForProduct(productId){
  const {data,error}=await db.from('product_stock').select('product_id,size,quantity,updated_at').eq('product_id',String(productId)).order('size',{ascending:true});
  if(error){msg.textContent='Could not load stock: '+error.message;return}
  stockOriginalRows=(data||[]).map(x=>({product_id:String(x.product_id),size:x.size,quantity:Number(x.quantity),updated_at:x.updated_at}));
- stockDraftRows=stockOriginalRows.map(x=>({...x}));stockRemovedSizes=[];renderStockRows();
- msg.textContent=stockDraftRows.length?'Stock loaded. Changes are saved only when you press Save Changes.':'No sizes added yet. Add sizes below to begin tracking this product.';
+ stockDraftRows=stockOriginalRows.map(x=>({...x}));
+ const product=items.find(x=>String(x.id)===String(productId));let added=0;
+ const wanted=product?.is_pants
+  ? (product.waist_sizes||[]).flatMap(w=>(product.length_sizes||[]).map(l=>'Waist '+w+' / Length '+l))
+  : (product?.sizes||[]);
+ const existing=new Set(stockDraftRows.map(x=>x.size.toLowerCase()));
+ for(const size of wanted){const clean=String(size).trim();if(clean&&!existing.has(clean.toLowerCase())){stockDraftRows.push({product_id:String(productId),size:clean,quantity:0});existing.add(clean.toLowerCase());added++}}
+ stockRemovedSizes=[];renderStockRows();
+ msg.textContent=added?added+' saved size option(s) added to this draft with 0 pieces. Enter quantities and save.':stockDraftRows.length?'Stock loaded. Changes are saved only when you press Save Changes.':'No sizes added yet. Choose sizes above or add custom sizes below.';
 }
 function stockStatus(q){return Number(q)<=0?{label:'Out of stock',cls:'out'}:Number(q)<=5?{label:'Low stock',cls:'low'}:{label:'Available',cls:''}}
 function renderStockRows(){
@@ -395,7 +392,7 @@ function publicStockMarkup(product){
 
 async function loadCatalog(){
   if(!db){items=starter.map(p=>({...p,images:[...(p.images||[])]}));render();return}
-  const {data,error}=await db.from('products').select('id,name,category,school_name,tag,price,description,images,sort_order,is_featured').order('sort_order',{ascending:true}).order('created_at',{ascending:true});
+  const {data,error}=await db.from('products').select('id,name,category,school_name,tag,price,description,images,sizes,is_pants,waist_sizes,length_sizes,sort_order,is_featured').order('sort_order',{ascending:true}).order('created_at',{ascending:true});
   if(error){
     console.error('Catalogue load failed:',error);
     document.getElementById('ownerDashboardMessage').textContent='Could not load the shared catalogue. Check the Supabase SQL setup.';
@@ -510,12 +507,36 @@ function editItem(id){
  document.getElementById('formTitle').textContent='Edit / rename product';
  document.getElementById('editor').classList.add('open');
 }
+let productSizeSelections={regular:[],waist:[],length:[]};
+const standardSizeOptions=Array.from({length:13},(_,i)=>String(20+i*2));
+function renderProductSizeChips(){
+ for(const [key,id] of [['regular','productSizeChips'],['waist','waistSizeChips'],['length','lengthSizeChips']]){
+  const el=document.getElementById(id);if(!el)continue;
+  el.innerHTML=standardSizeOptions.map(size=>'<label class="size-chip '+(productSizeSelections[key].includes(size)?'selected':'')+'"><input type="checkbox" '+(productSizeSelections[key].includes(size)?'checked':'')+' onchange="toggleProductSize(\''+key+'\',\''+size+'\',this.checked)"><span>'+size+'</span></label>').join('')+productSizeSelections[key].filter(x=>!standardSizeOptions.includes(x)).map(size=>'<label class="size-chip selected"><input type="checkbox" checked onchange="toggleProductSize(\''+key+'\',\''+esc(size)+'\',this.checked)"><span>'+esc(size)+'</span></label>').join('');
+ }
+}
+function toggleProductSize(key,size,checked){
+ const list=productSizeSelections[key];productSizeSelections[key]=checked?[...list.filter(x=>x.toLowerCase()!==size.toLowerCase()),size]:list.filter(x=>x.toLowerCase()!==size.toLowerCase());renderProductSizeChips();
+}
+function addProductCustomSize(key){
+ const id=key==='regular'?'customProductSize':key==='waist'?'customWaistSize':'customLengthSize';
+ const input=document.getElementById(id),value=input.value.trim();if(!value)return;
+ if(!productSizeSelections[key].some(x=>x.toLowerCase()===value.toLowerCase()))productSizeSelections[key].push(value);
+ input.value='';renderProductSizeChips();
+}
+function togglePantsSizeFields(){
+ const pants=document.getElementById('pisPants').checked;
+ document.getElementById('regularSizeFields').hidden=pants;document.getElementById('pantsSizeFields').hidden=!pants;
+}
 function fillForm(p){
  document.getElementById('pname').value=p.name||'';
  document.getElementById('pcat').value=p.category||'uniform-boys';
  document.getElementById('ptag').value=p.tag||'';
  document.getElementById('pprice').value=p.price||'Ask in store';
  document.getElementById('pdesc').value=p.desc||'';document.getElementById('pfeatured').checked=Boolean(p.is_featured);renderSchoolControls();document.getElementById('pschool').value=p.school_name||'';
+ document.getElementById('pisPants').checked=Boolean(p.is_pants);
+ productSizeSelections={regular:[...(p.sizes||[])],waist:[...(p.waist_sizes||[])],length:[...(p.length_sizes||[])]};
+ renderProductSizeChips();togglePantsSizeFields();
  document.getElementById('pfiles').value='';
  drawThumbs();
 }
@@ -572,6 +593,10 @@ document.getElementById('productForm').addEventListener('submit',async e=>{
    tag:document.getElementById('ptag').value.trim(),
    price:document.getElementById('pprice').value.trim()||'Ask in store',
    description:document.getElementById('pdesc').value.trim(),
+   sizes:document.getElementById('pisPants').checked?[]:productSizeSelections.regular,
+   is_pants:document.getElementById('pisPants').checked,
+   waist_sizes:document.getElementById('pisPants').checked?productSizeSelections.waist:[],
+   length_sizes:document.getElementById('pisPants').checked?productSizeSelections.length:[],
    images,
    is_featured:document.getElementById('pfeatured').checked,
    sort_order:editingId?(items.find(x=>x.id===id)?.sort_order??100):100
