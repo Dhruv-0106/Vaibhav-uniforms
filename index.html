@@ -325,7 +325,7 @@ async function initStockManager(){
 async function changeStockSchool(name){
  if(stockIsDirty()&&!confirm('Discard unsaved stock changes and switch school?')){document.getElementById('stockSchoolSelect').value=selectedStockSchool;return}
  selectedStockSchool=name;selectedStockProduct='';renderStockSelectors();
- if(selectedStockProduct)await loadStockForProduct(selectedStockProduct);else{stockDraftRows=[];stockOriginalRows=[];stockRemovedSizes=[];renderStockRows()}
+ if(selectedStockProduct){await loadStockForProduct(selectedStockProduct);await loadStockHistory()}else{stockDraftRows=[];stockOriginalRows=[];stockRemovedSizes=[];renderStockRows();await loadStockHistory()}
 }
 async function changeStockProduct(id){
  if(stockIsDirty()&&!confirm('Discard unsaved stock changes and switch product?')){document.getElementById('stockProductSelect').value=selectedStockProduct;return}
