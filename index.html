@@ -68,6 +68,24 @@
 .public-size-item.unavailable{background:#f3dfda;color:#8b493d}
 @media(max-width:650px){.stock-manager{padding:11px}.stock-add-row{align-items:stretch}.stock-add-row button{padding:9px 12px}}
 
+
+/* Stock audit, restock summary and bulk entry */
+.stock-global-summary{border:1px solid #e5e1d7;background:#fffdf8;border-radius:12px;padding:11px;margin:12px 0}
+.stock-global-summary h4,.stock-history h4,.stock-bulk h4{font-size:12px;margin:0 0 8px}
+.stock-global-list{display:grid;gap:7px;margin-top:8px}
+.stock-global-item{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:10px}
+.stock-global-item strong{font-size:11px;display:block;margin-bottom:3px}
+.stock-history,.stock-bulk{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.stock-history-list{display:grid;gap:8px;margin-top:8px}
+.stock-history-item{border:1px solid var(--line);border-radius:10px;background:#fffdf8;padding:9px;font-size:10px}
+.stock-history-item strong{font-size:11px}
+.stock-history-meta{color:var(--muted);line-height:1.5;margin-top:4px}
+.stock-change-in{color:#28734d;font-weight:700}
+.stock-change-out{color:#9b5144;font-weight:700}
+.stock-bulk textarea{width:100%;min-height:94px;border:1px solid #dcd5c8;background:#fffdf8;padding:10px;border-radius:9px;font:inherit;font-size:11px;line-height:1.6;color:var(--ink);resize:vertical}
+.stock-bulk button{margin-top:7px}
+.stock-summary-count{font-variant-numeric:tabular-nums}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark" aria-label="Vaibhav logo">✦</div><div><b>VAIBHAV</b><small>UNIFORM & HOSIERY CENTRE</small></div></div><nav class="nav"><button onclick="choose('uniform-boys')">BOYS UNIFORMS</button><button onclick="choose('uniform-girls')">GIRLS UNIFORMS</button><button onclick="choose('kids-boys')">BOYS KIDSWEAR</button><button onclick="choose('kids-girls')">GIRLS KIDSWEAR</button><button onclick="choose('fabric')">FABRICS</button></nav><button class="lang-switch" id="languageToggle" onclick="toggleLanguage()">मराठी</button><button class="owner" onclick="togglePanel()">Owner tools ↗</button></header>
 <main><section class="hero"><div><span class="eyebrow">✦ LITTLE STYLE. BIG SMILES.</span><h1>Everyday looks.<br><em>Extraordinary</em> little moments.</h1><p>School-ready uniforms, playful kidswear and fabric essentials — picked with comfort, care and a little bit of joy.</p><button class="primary" onclick="choose('all')">Explore collections ↗</button><div class="meta">♡ Made for growing up　·　Barshi, Maharashtra</div></div><div class="art"><div class="orb"></div><div class="hero-photo" role="img" aria-label="Children heading to school"></div><div class="note n1">School days<br><b>made easy</b></div><div class="note n2">✧ Soft. Happy. Everyday.</div></div></section>
@@ -90,7 +108,7 @@
 <div id="ownerDashboard" hidden>
   <div class="warning"><b>Signed in as <span id="ownerSignedInEmail"></span></b><br>Changes saved here will sync to the public catalogue.</div>
   <button class="primary full" type="button" onclick="newItem()">＋ Add product or fabric</button>
-  <div class="owners"><b>Customer enquiries</b><p style="color:var(--muted)">See which products visitors tap to enquire about on WhatsApp. No customer phone numbers or message contents are collected.</p><button class="secondary full" type="button" onclick="loadEnquiries()">Refresh enquiry activity</button><div id="enquirySummary" style="font-size:12px;color:var(--muted)">Sign in to view activity.</div></div><div class="owners"><b>Manage school names</b><p style="color:var(--muted)">Add a school once, then select it when adding or editing uniforms.</p><form id="schoolManagerForm" class="owner-form"><label for="schoolManagerInput">New school name</label><input id="schoolManagerInput" maxlength="100" required placeholder="e.g. New English School"><button class="primary full" type="submit">＋ Add school</button><p id="schoolManagerMessage" class="owner-message" role="status"></p></form><div id="schoolManagerList"></div></div>
+  <div class="owners"><b>Manage school names</b><p style="color:var(--muted)">Add a school once, then select it when adding or editing uniforms.</p><form id="schoolManagerForm" class="owner-form"><label for="schoolManagerInput">New school name</label><input id="schoolManagerInput" maxlength="100" required placeholder="e.g. New English School"><button class="primary full" type="submit">＋ Add school</button><p id="schoolManagerMessage" class="owner-message" role="status"></p></form><div id="schoolManagerList"></div></div>
 
   <section class="owners stock-manager" id="stockManagementSection">
     <span class="eyebrow">INVENTORY CONTROL</span>
@@ -100,6 +118,15 @@
     <select id="stockSchoolSelect" onchange="changeStockSchool(this.value)"><option value="">Choose a school</option></select>
     <label for="stockProductSelect">Select uniform / product</label>
     <select id="stockProductSelect" onchange="changeStockProduct(this.value)" disabled><option value="">Choose a product</option></select>
+    <div class="stock-global-summary">
+      <h4>Store-wide stock summary</h4>
+      <div class="stock-stats" style="margin:0">
+        <div class="stock-stat"><small>Total pieces across products</small><strong id="stockGlobalTotal" class="stock-summary-count">0</strong></div>
+        <div class="stock-stat"><small>Sizes to restock (≤ 5)</small><strong id="stockGlobalLow" class="stock-summary-count">0</strong></div>
+      </div>
+      <div id="stockGlobalList" class="stock-global-list"><p class="stock-message">Loading stock summary…</p></div>
+      <button class="secondary full" type="button" onclick="loadStockSummary()">Refresh stock summary</button>
+    </div>
     <div id="stockStats" class="stock-stats" hidden>
       <div class="stock-stat"><small>Total pieces</small><strong id="stockTotal">0</strong></div>
       <div class="stock-stat"><small>Low / out-of-stock sizes</small><strong id="stockLow">0</strong></div>
@@ -112,12 +139,25 @@
         <label for="newStockSize">Custom size<input id="newStockSize" maxlength="30" placeholder="e.g. 3XL"></label>
         <button class="secondary" type="button" onclick="addCustomStockSize()">＋ Add size</button>
       </div>
+      <div class="stock-bulk">
+        <h4>Bulk stock entry</h4>
+        <p class="stock-message">Enter one size and quantity per line. Example: 22, 12 then 24, 8. These values are staged below; nothing is saved until you press Save Changes.</p>
+        <textarea id="stockBulkInput" placeholder="22, 12&#10;24, 8&#10;26, 15" aria-label="Bulk size and quantity entries"></textarea>
+        <button type="button" class="secondary full" onclick="applyBulkStockEntries()">Apply bulk quantities to draft</button>
+      </div>
       <button id="saveStockButton" class="primary stock-save" type="button" onclick="saveStockChanges()" disabled>Save Changes</button>
+    </div>
+    <div class="stock-history">
+      <h4>Recent stock movement history</h4>
+      <p class="stock-message">See each saved addition or removal, when it happened, and which owner made the change.</p>
+      <div id="stockHistoryList" class="stock-history-list"><p class="stock-message">Select a uniform to see its history.</p></div>
+      <button class="secondary full" type="button" onclick="loadStockHistory()">Refresh movement history</button>
     </div>
     <p id="stockManagerMessage" class="stock-message" role="status"></p>
   </section>
 
   <button class="secondary full" type="button" onclick="ownerSignOut()">Sign out</button><div class="owners"><b>Account security</b><form id="changePasswordForm" class="owner-form"><label for="newOwnerPassword">New password</label><div class="password-wrap"><input id="newOwnerPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"><button class="password-toggle" type="button" onclick="togglePasswordVisibility('newOwnerPassword',this)" aria-label="Show password">Show</button></div><label for="confirmOwnerPassword">Confirm new password</label><div class="password-wrap"><input id="confirmOwnerPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Re-enter new password"><button class="password-toggle" type="button" onclick="togglePasswordVisibility('confirmOwnerPassword',this)" aria-label="Show password">Show</button></div><button class="primary full" type="submit">Update my password</button><p id="passwordMessage" class="owner-message" role="status"></p></form></div>
+  <div class="owners"><b>Customer enquiries</b><p style="color:var(--muted)">See which products visitors tap to enquire about on WhatsApp. No customer phone numbers or message contents are collected.</p><button class="secondary full" type="button" onclick="loadEnquiries()">Refresh enquiry activity</button><div id="enquirySummary" style="font-size:12px;color:var(--muted)">Sign in to view activity.</div></div>
   <p id="ownerDashboardMessage" class="owner-message" role="status"></p>
 </div>
 </aside>
@@ -217,10 +257,70 @@ function renderStockSelectors(){
  product.disabled=!products.length;selectedStockProduct=products.some(p=>String(p.id)===String(priorProduct))?String(priorProduct):(products[0]?String(products[0].id):'');product.value=selectedStockProduct;
  const rows=document.getElementById('stockRows');if(!products.length&&rows)rows.innerHTML='<p class="stock-message">No uniform products are linked to this school yet. Add or edit a uniform and assign this school first.</p>';
 }
+
+async function loadStockSummary(){
+ if(!db||!isOwner())return;
+ const list=document.getElementById('stockGlobalList');
+ if(list)list.innerHTML='<p class="stock-message">Loading stock summary…</p>';
+ const {data,error}=await db.from('product_stock').select('product_id,size,quantity');
+ if(error){if(list)list.innerHTML='<p class="stock-message">Could not load store-wide stock summary: '+esc(error.message)+'</p>';return}
+ const all=data||[],total=all.reduce((n,row)=>n+Number(row.quantity||0),0),low=all.filter(row=>Number(row.quantity)<=5);
+ document.getElementById('stockGlobalTotal').textContent=String(total);
+ document.getElementById('stockGlobalLow').textContent=String(low.length);
+ const html=low.map(row=>{
+  const p=items.find(x=>String(x.id)===String(row.product_id));
+  const name=p?.name||'Unknown product',school=p?.school_name||'School not assigned';
+  return '<div class="stock-global-item"><div><strong>'+esc(name)+' · Size '+esc(row.size)+'</strong><span>'+esc(school)+'</span></div><span class="stock-pill '+(Number(row.quantity)===0?'out':'low')+'">'+(Number(row.quantity)===0?'Out of stock':Number(row.quantity)+' left')+'</span></div>';
+ }).join('');
+ if(list)list.innerHTML=html||'<p class="stock-message">No sizes currently need restocking. Stock entries with 5 or fewer pieces will appear here.</p>';
+}
+async function loadStockHistory(){
+ if(!db||!isOwner())return;
+ const list=document.getElementById('stockHistoryList');if(!list)return;
+ if(!selectedStockProduct){list.innerHTML='<p class="stock-message">Select a uniform to see its history.</p>';return}
+ list.innerHTML='<p class="stock-message">Loading movement history…</p>';
+ const {data,error}=await db.from('product_stock_movements')
+  .select('product_name,school_name,size,movement_type,quantity_change,quantity_before,quantity_after,owner_email,created_at')
+  .eq('product_id',selectedStockProduct).order('created_at',{ascending:false}).limit(30);
+ if(error){list.innerHTML='<p class="stock-message">Could not load movement history: '+esc(error.message)+'</p>';return}
+ if(!data?.length){list.innerHTML='<p class="stock-message">No saved stock movements for this uniform yet. Future additions and removals will appear here.</p>';return}
+ list.innerHTML=data.map(row=>{
+  const incoming=row.movement_type==='INCREASE',dt=new Date(row.created_at);
+  const date=Number.isNaN(dt.getTime())?'Date unavailable':dt.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+  const change=(incoming?'+':'')+String(row.quantity_change);
+  return '<div class="stock-history-item"><div style="display:flex;justify-content:space-between;gap:8px"><strong>'+esc(row.product_name)+' · Size '+esc(row.size)+'</strong><span class="'+(incoming?'stock-change-in':'stock-change-out')+'">'+change+'</span></div><div class="stock-history-meta">'+(incoming?'Stock added':'Stock removed')+' · '+Number(row.quantity_before)+' → '+Number(row.quantity_after)+' pieces<br>'+esc(date)+'<br>By '+esc(row.owner_email||'Unknown owner')+'</div></div>';
+ }).join('');
+}
+function applyBulkStockEntries(){
+ if(!requireOwner()||!selectedStockProduct)return;
+ const raw=document.getElementById('stockBulkInput').value.trim();
+ if(!raw){document.getElementById('stockManagerMessage').textContent='Enter at least one size and quantity.';return}
+ const parsed=[],seen=new Set();
+ for(const [index,line] of raw.split(/\r?\n/).entries()){
+  if(!line.trim())continue;
+  const parts=line.split(/[,\t:]/).map(x=>x.trim());
+  if(parts.length!==2||!parts[0]){document.getElementById('stockManagerMessage').textContent='Line '+(index+1)+' is invalid. Use size, quantity (for example 22, 12).';return}
+  const size=parts[0],quantity=Number(parts[1]);
+  if(size.length>30||!Number.isInteger(quantity)||quantity<0||quantity>100000){document.getElementById('stockManagerMessage').textContent='Line '+(index+1)+' has an invalid size or quantity. Quantity must be a whole number from 0 to 100000.';return}
+  const key=size.toLowerCase();
+  if(seen.has(key)){document.getElementById('stockManagerMessage').textContent='Size '+size+' appears more than once. Keep one line per size.';return}
+  seen.add(key);parsed.push({size,quantity});
+ }
+ for(const entry of parsed){
+  const existing=stockDraftRows.find(x=>x.size.toLowerCase()===entry.size.toLowerCase());
+  if(existing)existing.quantity=entry.quantity;
+  else stockDraftRows.push({product_id:selectedStockProduct,size:entry.size,quantity:entry.quantity});
+  stockRemovedSizes=stockRemovedSizes.filter(x=>x.toLowerCase()!==entry.size.toLowerCase());
+ }
+ document.getElementById('stockBulkInput').value='';
+ document.getElementById('stockManagerMessage').textContent=parsed.length+' size quantities applied to the draft. Press Save Changes to commit them.';
+ renderStockRows();
+}
 async function initStockManager(){
  if(!isOwner()||!db)return;renderStockSelectors();
- if(selectedStockProduct)await loadStockForProduct(selectedStockProduct);
- else{document.getElementById('stockStats').hidden=true;document.getElementById('stockAddControls').hidden=true;document.getElementById('stockRows').innerHTML='<p class="stock-message">Add a school uniform product and assign its school to start tracking stock.</p>'}
+ await loadStockSummary();
+ if(selectedStockProduct){await loadStockForProduct(selectedStockProduct);await loadStockHistory()}
+ else{document.getElementById('stockStats').hidden=true;document.getElementById('stockAddControls').hidden=true;document.getElementById('stockRows').innerHTML='<p class="stock-message">Add a school uniform product and assign its school to start tracking stock.</p>';await loadStockHistory()}
 }
 async function changeStockSchool(name){
  if(stockIsDirty()&&!confirm('Discard unsaved stock changes and switch school?')){document.getElementById('stockSchoolSelect').value=selectedStockSchool;return}
@@ -230,7 +330,7 @@ async function changeStockSchool(name){
 async function changeStockProduct(id){
  if(stockIsDirty()&&!confirm('Discard unsaved stock changes and switch product?')){document.getElementById('stockProductSelect').value=selectedStockProduct;return}
  selectedStockProduct=String(id||'');
- if(selectedStockProduct)await loadStockForProduct(selectedStockProduct);else{stockDraftRows=[];stockOriginalRows=[];stockRemovedSizes=[];renderStockRows()}
+ if(selectedStockProduct){await loadStockForProduct(selectedStockProduct);await loadStockHistory()}else{stockDraftRows=[];stockOriginalRows=[];stockRemovedSizes=[];renderStockRows();await loadStockHistory()}
 }
 function stockIsDirty(){
  if(stockRemovedSizes.length)return true;if(stockDraftRows.length!==stockOriginalRows.length)return true;
@@ -278,7 +378,7 @@ async function saveStockChanges(){
  try{
   if(stockRemovedSizes.length){const {error}=await db.from('product_stock').delete().eq('product_id',selectedStockProduct).in('size',stockRemovedSizes);if(error)throw error}
   if(stockDraftRows.length){const payload=stockDraftRows.map(row=>({product_id:selectedStockProduct,size:row.size,quantity:Math.max(0,Math.min(100000,Number(row.quantity)||0)),updated_at:new Date().toISOString()}));const {error}=await db.from('product_stock').upsert(payload,{onConflict:'product_id,size'});if(error)throw error}
-  stockRemovedSizes=[];await loadStockForProduct(selectedStockProduct);await loadPublicAvailability();msg.textContent='Stock changes saved successfully.';
+  stockRemovedSizes=[];await loadStockForProduct(selectedStockProduct);await loadPublicAvailability();await loadStockSummary();await loadStockHistory();msg.textContent='Stock changes saved successfully.';
  }catch(error){console.error('Stock save failed:',error);msg.textContent='Could not save stock: '+(error.message||'Please try again.')}
  finally{renderStockRows();button.disabled=!stockIsDirty();button.textContent=stockIsDirty()?'Save Changes':'All changes saved'}
 }
@@ -312,6 +412,7 @@ function beginRealtime(){
     .on('postgres_changes',{event:'*',schema:'public',table:'products'},()=>loadCatalog().then(()=>{if(isOwner())renderStockSelectors()}))
     .on('postgres_changes',{event:'*',schema:'public',table:'product_stock'},()=>{if(isOwner()&&selectedStockProduct){if(stockIsDirty()){document.getElementById('stockManagerMessage').textContent='Stock changed elsewhere. Save your draft or reload before continuing.'}else loadStockForProduct(selectedStockProduct)}})
     .on('postgres_changes',{event:'*',schema:'public',table:'product_stock_public_availability'},()=>loadPublicAvailability())
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'product_stock_movements'},()=>{if(isOwner()){loadStockHistory();loadStockSummary()}})
     .subscribe();
 }
 async function applyAuthSession(session){
