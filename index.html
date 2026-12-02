@@ -284,7 +284,7 @@ async function saveStockChanges(){
 }
 async function loadPublicAvailability(){
  if(!db){publicStockByProduct={};return}
- const {data,error}=await db.from('product_stock_availability').select('product_id,size,is_available').order('size',{ascending:true});
+ const {data,error}=await db.from('product_stock_public_availability').select('product_id,size,is_available').order('size',{ascending:true});
  if(error){console.warn('Public stock availability could not be loaded:',error);return}
  publicStockByProduct={};for(const row of data||[]){const key=String(row.product_id);(publicStockByProduct[key]??=[]).push({size:row.size,is_available:Boolean(row.is_available)})}render();
 }
@@ -310,7 +310,8 @@ function beginRealtime(){
   if(!db||catalogChannel)return;
   catalogChannel=db.channel('public-catalogue-changes')
     .on('postgres_changes',{event:'*',schema:'public',table:'products'},()=>loadCatalog().then(()=>{if(isOwner())renderStockSelectors()}))
-    .on('postgres_changes',{event:'*',schema:'public',table:'product_stock'},()=>{if(isOwner()&&selectedStockProduct)loadStockForProduct(selectedStockProduct);loadPublicAvailability()})
+    .on('postgres_changes',{event:'*',schema:'public',table:'product_stock'},()=>{if(isOwner()&&selectedStockProduct){if(stockIsDirty()){document.getElementById('stockManagerMessage').textContent='Stock changed elsewhere. Save your draft or reload before continuing.'}else loadStockForProduct(selectedStockProduct)}})
+    .on('postgres_changes',{event:'*',schema:'public',table:'product_stock_public_availability'},()=>loadPublicAvailability())
     .subscribe();
 }
 async function applyAuthSession(session){
