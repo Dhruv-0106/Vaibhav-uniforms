@@ -132,9 +132,9 @@
     </div>
     <div id="stockRows"><p class="stock-message">Choose a product or fabric to manage its stock.</p></div>
     <div id="stockAddControls" hidden>
-      <label>Add common size</label>
+      <div id="regularStockSizeControls"><label>Add common size</label>
       <div class="stock-presets"><button type="button" onclick="addStockSize('20')">20</button><button type="button" onclick="addStockSize('22')">22</button><button type="button" onclick="addStockSize('24')">24</button><button type="button" onclick="addStockSize('26')">26</button><button type="button" onclick="addStockSize('28')">28</button><button type="button" onclick="addStockSize('30')">30</button><button type="button" onclick="addStockSize('32')">32</button><button type="button" onclick="addStockSize('34')">34</button><button type="button" onclick="addStockSize('36')">36</button><button type="button" onclick="addStockSize('38')">38</button><button type="button" onclick="addStockSize('40')">40</button><button type="button" onclick="addStockSize('42')">42</button><button type="button" onclick="addStockSize('44')">44</button></div>
-      <div class="stock-add-row">
+      </div><div id="pantsStockSizeControls" hidden><label>Waist Size<select id="stockWaistSelect"></select></label><label>Length / Height Size<select id="stockLengthSelect"></select></label><button class="secondary full" type="button" onclick="addPantsStockCombination()">＋ Add waist &amp; length combination</button><div class="stock-add-row"><label for="newStockWaist">Custom waist<input id="newStockWaist" placeholder="Custom waist"></label><label for="newStockLength">Custom length / height<input id="newStockLength" placeholder="Custom length"></label></div><button class="secondary full" type="button" onclick="addCustomPantsStockCombination()">＋ Add custom combination</button></div><div class="stock-add-row">
         <label for="newStockSize">Custom size<input id="newStockSize" maxlength="30" placeholder="e.g. 3XL"></label>
         <button class="secondary" type="button" onclick="addCustomStockSize()">＋ Add size</button>
       </div>
@@ -331,7 +331,7 @@ async function loadStockForProduct(productId){
  const {data,error}=await db.from('product_stock').select('product_id,size,quantity,updated_at').eq('product_id',String(productId)).order('size',{ascending:true});
  if(error){msg.textContent='Could not load stock: '+error.message;return}
  stockOriginalRows=(data||[]).map(x=>({product_id:String(x.product_id),size:x.size,quantity:Number(x.quantity),updated_at:x.updated_at}));
- stockDraftRows=stockOriginalRows.map(x=>({...x}));
+ stockDraftRows=stockOriginalRows.map(x=>({...x}));syncStockSizeControls();
  const product=items.find(x=>String(x.id)===String(productId));let added=0;
  const wanted=product?.is_pants
   ? (product.waist_sizes||[]).flatMap(w=>(product.length_sizes||[]).map(l=>'Waist '+w+' / Length '+l))
@@ -341,6 +341,9 @@ async function loadStockForProduct(productId){
  stockRemovedSizes=[];renderStockRows();
  msg.textContent=added?added+' saved size option(s) added to this draft with 0 pieces. Enter quantities and save.':stockDraftRows.length?'Stock loaded. Changes are saved only when you press Save Changes.':'No sizes added yet. Choose sizes above or add custom sizes below.';
 }
+function syncStockSizeControls(){const p=items.find(x=>String(x.id)===String(selectedStockProduct)),pants=Boolean(p?.is_pants);document.getElementById('regularStockSizeControls').hidden=pants;document.getElementById('pantsStockSizeControls').hidden=!pants;if(pants){document.getElementById('stockWaistSelect').innerHTML=(p.waist_sizes||[]).map(x=>'<option>'+esc(x)+'</option>').join('');document.getElementById('stockLengthSelect').innerHTML=(p.length_sizes||[]).map(x=>'<option>'+esc(x)+'</option>').join('')}}
+function addPantsStockCombination(){const w=document.getElementById('stockWaistSelect').value,l=document.getElementById('stockLengthSelect').value;if(w&&l)addStockSize('Waist '+w+' / Length '+l)}
+function addCustomPantsStockCombination(){const w=document.getElementById('newStockWaist').value.trim(),l=document.getElementById('newStockLength').value.trim();if(w&&l)addStockSize('Waist '+w+' / Length '+l)}
 function stockStatus(q){return Number(q)<=0?{label:'Out of stock',cls:'out'}:Number(q)<=5?{label:'Low stock',cls:'low'}:{label:'Available',cls:''}}
 function renderStockRows(){
  const rows=document.getElementById('stockRows'),stats=document.getElementById('stockStats'),add=document.getElementById('stockAddControls');if(!rows)return;
