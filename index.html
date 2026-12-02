@@ -75,8 +75,8 @@ const starter=[
 ];
 // Supabase browser configuration. The publishable/anon key is intended for browser use.
 // Never put a Supabase secret/service-role key in this file.
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://ugsmyskbprascnzeijej.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_FDG6CbJ7uDAoea_XWBtguA_Ef_siJKp";
 const OWNER_EMAILS = new Set(["dhruvmutha0106@gmail.com","nitinmutha123@gmail.com","vidhimutha123@gmail.com"]);
 const supabaseConfigured =
   /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL) &&
@@ -109,7 +109,7 @@ function updateOwnerPanel(){
   if(!db){
     notice.innerHTML='<b>Owner access is locked.</b><br>Supabase is not connected yet. Your public catalogue is viewable, but nobody can edit it through this website until the secure backend is configured.';
   }else if(!loggedIn){
-    notice.innerHTML='<b>Private owner sign-in</b><br>Sign in with one of the two approved owner accounts. New public sign-ups are not accepted.';
+    notice.innerHTML='<b>Private owner sign-in</b><br>Sign in with one of the three approved owner accounts. New public sign-ups are not accepted.';
   }
 }
 function normalizeProduct(row){
