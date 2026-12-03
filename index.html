@@ -123,6 +123,17 @@
 .modal label .liquid-select{margin-top:6px}
 .modal label .liquid-select-trigger{font-size:12px;min-height:43px;border-radius:13px}
 .modal label .liquid-select-menu{border-radius:15px}
+
+/* Keep the glass school picker above the transformed product-card layer */
+.catalog{position:relative;isolation:isolate}
+.school-filter{position:relative;z-index:30;isolation:isolate}
+.school-filter .liquid-select{z-index:31}
+.school-filter .liquid-select.open{z-index:32}
+.school-filter .liquid-select-menu{z-index:33}
+.catalog-tools,.filters{position:relative;z-index:2}
+.products{position:relative;z-index:0}
+.product,.photo{z-index:0}
+
 @media(max-width:650px){
  .catalog-tools{align-items:stretch}
  .liquid-search{min-width:100%}
