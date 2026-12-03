@@ -1263,3 +1263,10 @@ render();initLiquidSelects();initOwnerAuth().then(applyLanguage);
 #panel .owners{border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:15px;margin:14px 0 12px;box-sizing:border-box;overflow:hidden}
 #panel .owner-form{border:1px solid rgba(255,255,255,.86);border-radius:17px;padding:12px;box-sizing:border-box;overflow:hidden}
 #panel .stock-manager,#panel .product-size-config,#panel .stock-global-summary,#panel .stock-stat,#panel .stock-history-item,#panel .stock-size-row,#panel .stock-bulk{border-radius:18px;box-sizing:border-box;overflow:hidden}
+
+/* Owner Tools: consistently rounded section cards, including school management and nested content */
+#panel .owners{border:1px solid rgba(255,255,255,.94)!important;border-radius:24px!important;padding:16px!important;margin:16px 0!important;overflow:hidden!important;clip-path:inset(0 round 24px);background:linear-gradient(135deg,rgba(255,253,247,.76),rgba(205,222,202,.48))!important;box-sizing:border-box}
+#panel .owners .owner-form{border:1px solid rgba(255,255,255,.96)!important;border-radius:20px!important;padding:12px!important;margin:12px 0!important;overflow:hidden!important;clip-path:inset(0 round 20px);box-sizing:border-box}
+#panel #schoolManagerList{border-radius:18px;overflow:hidden;margin-top:10px}
+#panel #schoolManagerList>div{border:1px solid rgba(255,255,255,.82)!important;border-radius:14px!important;margin:6px 0!important;padding:9px 10px!important;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(205,222,202,.38));box-sizing:border-box}
+#panel .stock-manager,#panel .stock-history,#panel .stock-bulk,#panel .product-size-config,#panel .stock-global-summary,#panel .stock-stat,#panel .stock-history-item,#panel .stock-size-row{border-radius:22px!important;overflow:hidden!important;clip-path:inset(0 round 22px);box-sizing:border-box}
