@@ -481,6 +481,14 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ui-glass-forest)}
 .stock-report-box .stock-message{margin:8px 0 0;font-size:10px}
 @media(max-width:650px){.stock-report-actions{grid-template-columns:1fr}.stock-report-actions button{width:100%;min-height:44px;font-size:11px}}
 
+
+/* Owner Tools rounded-edge correction — active stylesheet */
+#panel{border-radius:28px!important;overflow-x:hidden!important;overflow-y:auto!important}
+#panel .owners,#panel section.owners,#panel .owner-form,#panel #schoolManagerForm,#panel .stock-manager,#panel .stock-global-summary,#panel .stock-report-box,#panel .stock-bulk,#panel .stock-history,#panel .stock-stat,#panel .stock-history-item,#panel .stock-size-row,#panel .product-size-config{border-radius:22px!important;overflow:hidden!important;clip-path:inset(0 round 22px)!important;box-sizing:border-box!important}
+#panel .owners{border:1px solid rgba(255,255,255,.94)!important;padding:16px!important;margin:16px 0!important;background:linear-gradient(135deg,rgba(255,253,247,.76),rgba(205,222,202,.48))!important}
+#panel .owners .owner-form{border:1px solid rgba(255,255,255,.96)!important;border-radius:18px!important;clip-path:inset(0 round 18px)!important;padding:12px!important;margin:12px 0!important}
+#panel #schoolManagerList{border-radius:18px!important;overflow:hidden!important;margin-top:10px!important}
+#panel #schoolManagerList>div{border:1px solid rgba(255,255,255,.88)!important;border-radius:16px!important;clip-path:inset(0 round 16px)!important;margin:7px 0!important;padding:10px!important;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(205,222,202,.38))!important;box-sizing:border-box!important}
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark" aria-label="Vaibhav logo">✦</div><div><b>VAIBHAV</b><small>UNIFORM & HOSIERY CENTRE</small></div></div><nav class="nav"><button onclick="choose('uniform-boys')">BOYS UNIFORMS</button><button onclick="choose('uniform-girls')">GIRLS UNIFORMS</button><button onclick="choose('kids-boys')">BOYS KIDSWEAR</button><button onclick="choose('kids-girls')">GIRLS KIDSWEAR</button><button onclick="choose('fabric')">FABRICS</button></nav><button class="lang-switch" id="languageToggle" onclick="toggleLanguage()">मराठी</button><button class="owner" onclick="togglePanel()">Owner tools ↗</button></header>
 <main><section class="hero"><div><span class="eyebrow">✦ LITTLE STYLE. BIG SMILES.</span><h1>Everyday looks.<br><em>Extraordinary</em> little moments.</h1><p>School-ready uniforms, playful kidswear and fabric essentials — picked with comfort, care and a little bit of joy.</p><button class="primary" onclick="choose('all')">Explore collections ↗</button><div class="meta">♡ Made for growing up　·　Barshi, Maharashtra</div></div><div class="art"><div class="orb"></div><div class="hero-photo" role="img" aria-label="Children heading to school"></div><div class="note n1">School days<br><b>made easy</b></div><div class="note n2">✧ Soft. Happy. Everyday.</div></div></section>
@@ -1258,15 +1266,5 @@ render();initLiquidSelects();initOwnerAuth().then(applyLanguage);
  });
 })();
 
-</script></body></html>
-/* Round off every Owner Tools section/card so its left and right edges match the glass drawer */
-#panel .owners{border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:15px;margin:14px 0 12px;box-sizing:border-box;overflow:hidden}
-#panel .owner-form{border:1px solid rgba(255,255,255,.86);border-radius:17px;padding:12px;box-sizing:border-box;overflow:hidden}
-#panel .stock-manager,#panel .product-size-config,#panel .stock-global-summary,#panel .stock-stat,#panel .stock-history-item,#panel .stock-size-row,#panel .stock-bulk{border-radius:18px;box-sizing:border-box;overflow:hidden}
-
-/* Owner Tools: consistently rounded section cards, including school management and nested content */
-#panel .owners{border:1px solid rgba(255,255,255,.94)!important;border-radius:24px!important;padding:16px!important;margin:16px 0!important;overflow:hidden!important;clip-path:inset(0 round 24px);background:linear-gradient(135deg,rgba(255,253,247,.76),rgba(205,222,202,.48))!important;box-sizing:border-box}
-#panel .owners .owner-form{border:1px solid rgba(255,255,255,.96)!important;border-radius:20px!important;padding:12px!important;margin:12px 0!important;overflow:hidden!important;clip-path:inset(0 round 20px);box-sizing:border-box}
-#panel #schoolManagerList{border-radius:18px;overflow:hidden;margin-top:10px}
-#panel #schoolManagerList>div{border:1px solid rgba(255,255,255,.82)!important;border-radius:14px!important;margin:6px 0!important;padding:9px 10px!important;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(205,222,202,.38));box-sizing:border-box}
-#panel .stock-manager,#panel .stock-history,#panel .stock-bulk,#panel .product-size-config,#panel .stock-global-summary,#panel .stock-stat,#panel .stock-history-item,#panel .stock-size-row{border-radius:22px!important;overflow:hidden!important;clip-path:inset(0 round 22px);box-sizing:border-box}
+</script></body>
+</body></html>
