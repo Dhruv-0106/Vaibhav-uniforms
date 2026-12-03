@@ -459,6 +459,10 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ui-glass-forest)}
 }
 @media(prefers-reduced-motion:reduce){.particle-glass-canvas{opacity:.5}}
 
+
+/* Keep the Owner Tools drawer scrollable on compact screens while retaining its glass canvas */
+#panel{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:650px){#panel{overscroll-behavior:contain;touch-action:pan-y}}
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark" aria-label="Vaibhav logo">✦</div><div><b>VAIBHAV</b><small>UNIFORM & HOSIERY CENTRE</small></div></div><nav class="nav"><button onclick="choose('uniform-boys')">BOYS UNIFORMS</button><button onclick="choose('uniform-girls')">GIRLS UNIFORMS</button><button onclick="choose('kids-boys')">BOYS KIDSWEAR</button><button onclick="choose('kids-girls')">GIRLS KIDSWEAR</button><button onclick="choose('fabric')">FABRICS</button></nav><button class="lang-switch" id="languageToggle" onclick="toggleLanguage()">मराठी</button><button class="owner" onclick="togglePanel()">Owner tools ↗</button></header>
 <main><section class="hero"><div><span class="eyebrow">✦ LITTLE STYLE. BIG SMILES.</span><h1>Everyday looks.<br><em>Extraordinary</em> little moments.</h1><p>School-ready uniforms, playful kidswear and fabric essentials — picked with comfort, care and a little bit of joy.</p><button class="primary" onclick="choose('all')">Explore collections ↗</button><div class="meta">♡ Made for growing up　·　Barshi, Maharashtra</div></div><div class="art"><div class="orb"></div><div class="hero-photo" role="img" aria-label="Children heading to school"></div><div class="note n1">School days<br><b>made easy</b></div><div class="note n2">✧ Soft. Happy. Everyday.</div></div></section>
