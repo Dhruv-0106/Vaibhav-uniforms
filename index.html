@@ -463,6 +463,24 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ui-glass-forest)}
 /* Keep the Owner Tools drawer scrollable on compact screens while retaining its glass canvas */
 #panel{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:650px){#panel{overscroll-behavior:contain;touch-action:pan-y}}
+
+/* Downloadable owner stock reports */
+.stock-report-box{
+ margin-top:13px;padding:13px;border-radius:16px;
+ border:1px solid rgba(255,255,255,.9);
+ background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(205,222,202,.46));
+ box-shadow:0 8px 20px rgba(35,59,44,.07),inset 0 1px 0 rgba(255,255,255,.94);
+ backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)
+}
+.stock-report-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.stock-report-heading h4{margin:0 0 4px;font-size:12px}
+.stock-report-heading p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+.stock-report-heading>span{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:12px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.94);color:#315b43;font-size:20px;box-shadow:0 5px 12px rgba(35,59,44,.07)}
+.stock-report-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stock-report-actions button{min-height:42px;border-radius:22px;font-size:10px;line-height:1.35;padding:10px 12px;white-space:normal}
+.stock-report-box .stock-message{margin:8px 0 0;font-size:10px}
+@media(max-width:650px){.stock-report-actions{grid-template-columns:1fr}.stock-report-actions button{width:100%;min-height:44px;font-size:11px}}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark" aria-label="Vaibhav logo">✦</div><div><b>VAIBHAV</b><small>UNIFORM & HOSIERY CENTRE</small></div></div><nav class="nav"><button onclick="choose('uniform-boys')">BOYS UNIFORMS</button><button onclick="choose('uniform-girls')">GIRLS UNIFORMS</button><button onclick="choose('kids-boys')">BOYS KIDSWEAR</button><button onclick="choose('kids-girls')">GIRLS KIDSWEAR</button><button onclick="choose('fabric')">FABRICS</button></nav><button class="lang-switch" id="languageToggle" onclick="toggleLanguage()">मराठी</button><button class="owner" onclick="togglePanel()">Owner tools ↗</button></header>
 <main><section class="hero"><div><span class="eyebrow">✦ LITTLE STYLE. BIG SMILES.</span><h1>Everyday looks.<br><em>Extraordinary</em> little moments.</h1><p>School-ready uniforms, playful kidswear and fabric essentials — picked with comfort, care and a little bit of joy.</p><button class="primary" onclick="choose('all')">Explore collections ↗</button><div class="meta">♡ Made for growing up　·　Barshi, Maharashtra</div></div><div class="art"><div class="orb"></div><div class="hero-photo" role="img" aria-label="Children heading to school"></div><div class="note n1">School days<br><b>made easy</b></div><div class="note n2">✧ Soft. Happy. Everyday.</div></div></section>
@@ -501,6 +519,14 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ui-glass-forest)}
       </div>
       <div id="stockGlobalList" class="stock-global-list"><p class="stock-message">Loading stock summary…</p></div>
       <button class="secondary full" type="button" onclick="loadStockSummary()">Refresh stock summary</button>
+      <div class="stock-report-box">
+        <div class="stock-report-heading"><div><h4>Download stock reports</h4><p>Export school-wise and size-wise inventory for your records.</p></div><span aria-hidden="true">⇩</span></div>
+        <div class="stock-report-actions">
+          <button class="secondary" type="button" onclick="downloadStockReport('all')">↓ Complete stock report</button>
+          <button class="primary" type="button" onclick="downloadStockReport('low')">↓ Low-stock / restock report</button>
+        </div>
+        <p id="stockReportMessage" class="stock-message" role="status" aria-live="polite">Reports download as Excel-compatible CSV files.</p>
+      </div>
     </div>
     <div id="stockStats" class="stock-stats" hidden>
       <div class="stock-stat"><small>Total pieces</small><strong id="stockTotal">0</strong></div>
@@ -688,6 +714,78 @@ function applyBulkStockEntries(){
  document.getElementById('stockManagerMessage').textContent=parsed.length+' size quantities applied to the draft. Press Save Changes to commit them.';
  renderStockRows();
 }
+
+/* Owner-only CSV stock reports, fetched in pages to avoid truncating large inventories */
+function stockCsvCell(value){
+ let text=String(value??'');
+ if(/^[=+@\t\r]/.test(text)||/^-[^0-9]/.test(text))text="'"+text;
+ return '"'+text.replace(/"/g,'""')+'"';
+}
+function buildStockCsv(rows){
+ const headers=['School','Product','Category','Size','Quantity (pieces)','Stock status','Last updated'];
+ const lines=[headers,...rows.map(row=>[
+  row.school_name||'School not assigned',
+  row.product_name||'Unknown product',
+  row.category_name||'Uncategorised',
+  row.size,
+  Number(row.quantity)||0,
+  Number(row.quantity)===0?'Out of stock':Number(row.quantity)<=5?'Low stock':'In stock',
+  row.updated_at?new Date(row.updated_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Not recorded'
+ ])];
+ return '\uFEFF'+lines.map(line=>line.map(stockCsvCell).join(',')).join('\r\n');
+}
+function triggerStockCsvDownload(csv,filename){
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download=filename;link.style.display='none';
+ document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+async function downloadStockReport(reportType){
+ if(!requireOwner()||!db)return;
+ const message=document.getElementById('stockReportMessage');
+ const buttons=[...document.querySelectorAll('.stock-report-actions button')];
+ buttons.forEach(button=>button.disabled=true);
+ if(message)message.textContent='Preparing your private stock report…';
+ try{
+  const allRows=[];let offset=0,pageSize=1000;
+  while(true){
+   const {data,error}=await db.from('product_stock')
+    .select('product_id,size,quantity,updated_at')
+    .order('product_id',{ascending:true}).order('size',{ascending:true})
+    .range(offset,offset+pageSize-1);
+   if(error)throw error;
+   const page=data||[];allRows.push(...page);
+   if(page.length<pageSize)break;
+   offset+=pageSize;
+  }
+  const productMap=new Map(items.map(product=>[String(product.id),product]));
+  const enriched=allRows.map(row=>{
+   const product=productMap.get(String(row.product_id));
+   const category=(categories.find(category=>category[0]===product?.category)||[])[1]||product?.category||'Uncategorised';
+   return {...row,product_name:product?.name||'Unknown product',school_name:product?.school_name||'School not assigned',category_name:category};
+  }).sort((a,b)=>
+   a.school_name.localeCompare(b.school_name)||a.product_name.localeCompare(b.product_name)||String(a.size).localeCompare(String(b.size),undefined,{numeric:true})
+  );
+  const selected=reportType==='low'?enriched.filter(row=>Number(row.quantity)<=5):enriched;
+  if(!selected.length){
+   if(message)message.textContent=reportType==='low'?'Great! No sizes are currently at or below 5 pieces.':'There are no stock entries to export yet.';
+   return;
+  }
+  const csv=buildStockCsv(selected);
+  const now=new Date();
+  const date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+  const filename='vaibhav-'+(reportType==='low'?'restock':'stock')+'-report-'+date+'.csv';
+  triggerStockCsvDownload(csv,filename);
+  if(message)message.textContent=(reportType==='low'?'Restock report':'Complete stock report')+' downloaded · '+selected.length+' size entries.';
+ }catch(error){
+  console.error('Stock report download failed:',error);
+  if(message)message.textContent='Could not download the report: '+(error.message||'Please try again.');
+ }finally{
+  buttons.forEach(button=>button.disabled=false);
+ }
+}
+
 async function initStockManager(){
  if(!isOwner()||!db)return;renderStockSelectors();await loadStockSummary();
  if(selectedStockProduct){await loadStockForProduct(selectedStockProduct);await loadStockHistory()}
