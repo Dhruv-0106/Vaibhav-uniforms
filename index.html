@@ -460,8 +460,8 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ui-glass-forest)}
 @media(prefers-reduced-motion:reduce){.particle-glass-canvas{opacity:.5}}
 
 
-/* Keep the Owner Tools drawer scrollable on compact screens while retaining its glass canvas */
-#panel{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* Keep Owner Tools as a fixed drawer above the storefront; the shared glass rule must not make it inline */
+#panel{position:fixed;top:96px;right:18px;bottom:18px;width:min(390px,calc(100vw - 36px));overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:650px){#panel{overscroll-behavior:contain;touch-action:pan-y}}
 
 /* Downloadable owner stock reports */
